@@ -1,0 +1,11 @@
+---
+- hosts: all
+  become: yes
+  vars_files:
+    - vault.yml
+  tasks:
+    - name: Restart Docker service
+      service:
+        name: docker
+        state: restarted
+
